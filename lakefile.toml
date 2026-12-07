@@ -1,0 +1,11 @@
+name = "cwlean"
+defaultTargets = ["CWLean"]
+
+[[lean_lib]]
+name = "CWLean"
+
+# Kernel-only certificates (no native_decide). Build module by module, e.g.
+#   lake build CWKernel.Best646.Main
+# or: scripts/build_kernel.sh CWKernel/Best646 CWKernel.Best646
+[[lean_lib]]
+name = "CWKernel"
