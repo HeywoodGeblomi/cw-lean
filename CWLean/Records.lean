@@ -4,8 +4,8 @@ import CWLean.Data.Best646
 # Record: A(32,12,15) ≥ 646, witnessed by best646
 
 The Boolean check is evaluated by `native_decide`, i.e. compiled code.
-This trusts the Lean compiler and runtime (it adds the axiom
-`Lean.ofReduceBool`). This is NOT a certificate. For the kernel-checked certificate cite
+This trusts the Lean compiler and runtime: `#print axioms` shows the auxiliary axiom
+`CW.best646_check._native.native_decide.ax_1_1`. This is NOT a certificate. For the kernel-checked certificate cite
 `CW.K.best646.atLeast` in module `CWKernel.Best646.Main`.
 -/
 namespace CW
