@@ -75,11 +75,11 @@ To build a kernel-checked certificate, one module at a time (this keeps
 memory use down):
 
 ```
-scripts/build_kernel.sh CWKernel/Best646 CWKernel.Best646
-scripts/build_kernel.sh CWKernel/C646_ktl5k37 CWKernel.C646_ktl5k37
-scripts/build_kernel.sh CWKernel/C646_r2l5k39 CWKernel.C646_r2l5k39
-scripts/build_kernel.sh CWKernel/C646_r2l5k310 CWKernel.C646_r2l5k310
-scripts/build_kernel.sh CWKernel/C646_r2l5k311 CWKernel.C646_r2l5k311
+bash scripts/build_kernel.sh CWKernel/Best646 CWKernel.Best646
+bash scripts/build_kernel.sh CWKernel/C646_ktl5k37 CWKernel.C646_ktl5k37
+bash scripts/build_kernel.sh CWKernel/C646_r2l5k39 CWKernel.C646_r2l5k39
+bash scripts/build_kernel.sh CWKernel/C646_r2l5k310 CWKernel.C646_r2l5k310
+bash scripts/build_kernel.sh CWKernel/C646_r2l5k311 CWKernel.C646_r2l5k311
 ```
 
 Each run takes about four to six minutes. A single `decide +kernel` over
@@ -91,7 +91,7 @@ To add a new word list:
 ```
 python3 scripts/gen_lean_data.py WORDS.txt myname CWLean/Data/MyCode.lean
 python3 scripts/gen_kernel_proof.py CWLean.Data.MyCode CW.Data myname 646 32 12 15 CWKernel/MyCode CWKernel.MyCode
-scripts/build_kernel.sh CWKernel/MyCode CWKernel.MyCode
+bash scripts/build_kernel.sh CWKernel/MyCode CWKernel.MyCode
 ```
 
 The generator does not check the file. A bad list will simply fail to

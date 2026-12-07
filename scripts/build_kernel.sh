@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build kernel-only certificate modules one at a time (keeps memory low).
-# Usage: scripts/build_kernel.sh CWKernel/Best646 CWKernel.Best646
+# Usage: bash scripts/build_kernel.sh CWKernel/Best646 CWKernel.Best646
 set -euo pipefail
 export PATH=$HOME/.elan/bin:$PATH
 dir=$1; prefix=$2; total0=$(date +%s)
