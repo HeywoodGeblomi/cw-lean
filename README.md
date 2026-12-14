@@ -55,7 +55,13 @@ count if nothing else appears.
 `CWLean/Records.lean` has an optional fast path,
 `best646_valid_native` and `A_32_12_15_ge_646_native`, proved with
 `native_decide`. That path trusts the compiler, adds an extra
-`native_decide` axiom, and **does not count** as a certificate.
+`native_decide` axiom, and **does not count** as a certificate. It is
+not part of the default build (see "How to build"); build it on purpose
+with `lake build CWLeanRecords`.
+
+To re-check the axiom lists of all six `CW.K.*.atLeast` theorems after
+building them, run `lake env lean scripts/print_kernel_axioms.lean`. Each
+line should read `[propext, Quot.sound]`.
 
 ## How to build
 
@@ -66,10 +72,21 @@ You need [elan](https://github.com/leanprover/elan) with Lean 4.35.0
 lake build
 ```
 
-That builds the specification, the checker, the soundness proof, the
-negative tests (all checked with `decide +kernel`, not `native_decide`),
-and the optional `native_decide` fast path. It does
-**not** build the kernel certificates.
+That builds the specification, the checker, the soundness proof and the
+negative tests (all checked with `decide +kernel`, not `native_decide`).
+It does **not** build the kernel certificates, and it does **not** build
+`CWLean/Records.lean` (the `native_decide` fast path).
+
+To build the optional `native_decide` fast path as well (it is its own
+`lean_lib`, `CWLeanRecords`, and also builds `CWLean/Axioms.lean`, which
+prints its axiom lists):
+
+```
+lake build CWLeanRecords
+```
+
+Nothing in `CWKernel/` imports `CWLean.Records`, so the kernel
+certificates do not depend on it.
 
 To build a kernel-checked certificate, one module at a time (this keeps
 memory use down):
