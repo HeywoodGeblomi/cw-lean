@@ -114,6 +114,10 @@ An independent `lake env leanchecker --fresh CWKernel.Best646.Main`
 replay of the best646 certificate finished with exit 0 in 251 s. See
 `RESULTS.md` for more.
 
+A smaller entry, `CW.K.bch31_14_510.atLeast : AtLeast 31 12 14 510`
+(`CWKernel/Bch31_14_510`), builds in about 38 s with 8 parallel jobs.
+See `RESULTS.md`.
+
 The checker has also passed a local-only test on a third-party 646 that
 is not redistributed.
 
@@ -129,6 +133,7 @@ in the generated Lean data files:
 | c646_r2l5k3_9 | r2l5k3_9_k646.txt | d90c5333d8d0581265ee8349012be55f793802645f67191e400e196c18180054 |
 | c646_r2l5k3_10 | r2l5k3_10_k646.txt | 5d282445562dfcac8f0ef7a2b39a26c85adef8b114524c9841d26478d9106528 |
 | c646_r2l5k3_11 | r2l5k3_11_k646.txt | e77ddef5f901a0aee03376769b9646d218e8dfb9dfb0c8e8c4b7badd1b0474ee |
+| bch31_14_510 | witnesses/bch31_14_510.txt (rebuilt by scripts/gen_bch31_14.py) | 92fab95131c6df8e0e7341f38d3a18d145a71d6e43a3b22a6e1b692f2bc9ceb5 |
 
 ## License
 

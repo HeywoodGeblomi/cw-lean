@@ -26,6 +26,24 @@ Cost is about 1.2 ms per pair in the kernel. One `decide +kernel` over all
 The checker also passes a local-only test on a third-party 646 that is
 not redistributed.
 
+## Other entries: A(31,12,14) ≥ 510 (2026-12-14)
+
+| code | theorem | kernel build |
+|---|---|---|
+| bch31_14_510 | `CW.K.bch31_14_510.atLeast : AtLeast 31 12 14 510` | 11 parts + Main; `lake build CWKernel.Bch31_14_510.Main` with 8 parallel jobs (including CWLean.Spec and CWLean.Checker): 37.8 s wall, 126.6 s user + 18.8 s sys CPU, peak RSS 1093 MB for the largest single process |
+
+510 words, 129,795 pairs (about 1.1 ms of CPU per pair, in line with best646).
+Axioms of `atLeast` and `valid`: `[propext, Quot.sound]`.
+Independent replay: `lake env leanchecker --fresh CWKernel.Bch31_14_510.Main` exited 0 in 173 s.
+Python cross-check (independent of Lean): 510 distinct words, all of weight 14
+and below 2^31, and all 129,795 pairs at distance ≥ 12 (minimum 12).
+
+Witness: the 510 weight-14 words of the coset `0x0B000124 + C`, where `C` is the
+dual of the 2-error-correcting BCH code of length 31 (weights 0, 12, 16, 20).
+`python3 scripts/gen_bch31_14.py witnesses/bch31_14_510.txt` rebuilds the word file.
+This is the construction Brouwer's table credits for this entry ([CXY]). It
+matches the listed lower bound and claims nothing beyond it.
+
 ## Optional native fast path (does NOT count)
 
 `CW.best646_valid_native`, `CW.A_32_12_15_ge_646_native`:
