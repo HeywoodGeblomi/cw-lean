@@ -1,8 +1,17 @@
 name = "cwlean"
 defaultTargets = ["CWLean"]
 
+# Default target: spec, checker, soundness proof and negative tests.
+# Everything here is kernel-checked (no native_decide).
 [[lean_lib]]
 name = "CWLean"
+
+# Opt-in, NOT built by a plain `lake build`: the native_decide fast path.
+# It adds the axiom CW.best646_check._native.native_decide.ax_1_1 and is
+# not a certificate. Build it explicitly with:  lake build CWLeanRecords
+[[lean_lib]]
+name = "CWLeanRecords"
+roots = ["CWLean.Records", "CWLean.Axioms"]
 
 # Kernel-only certificates (no native_decide). Build module by module, e.g.
 #   lake build CWKernel.Best646.Main
