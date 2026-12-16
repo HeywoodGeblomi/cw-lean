@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-axioms:
+    name: lake build + kernel axiom check
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain
+        run: |
+          cat lean-toolchain
+          lean --version
+          lake --version
+
+      - name: lake build (default target)
+        run: lake build
+
+      - name: Build kernel certificate modules one at a time (low memory)
+        run: |
+          set -euo pipefail
+          for m in CWKernel.Bch31_14_510.Main CWKernel.Best646.Main CWKernel.C646_ktl5k37.Main \
+                   CWKernel.C646_r2l5k39.Main CWKernel.C646_r2l5k310.Main CWKernel.C646_r2l5k311.Main; do
+            echo "::group::lake build $m"
+            lake build "$m"
+            echo "::endgroup::"
+          done
+
+      - name: Print kernel axioms (scripts/print_kernel_axioms.lean)
+        run: |
+          set -o pipefail
+          lake env lean scripts/print_kernel_axioms.lean 2>&1 | tee kernel_axioms.log
+
+      - name: Check axioms are within {propext, Quot.sound, Classical.choice}
+        run: python3 scripts/check_kernel_axioms.py kernel_axioms.log
