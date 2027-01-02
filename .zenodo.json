@@ -1,0 +1,32 @@
+{
+  "upload_type": "software",
+  "title": "cw-lean: Lean 4 kernel-checked certificates for constant-weight codes, including five codes with A(32,12,15) >= 646",
+  "description": "<p>A Lean 4 checker for constant-weight binary codes, with kernel-checked certificates that a listed set of words is a valid code. Five codes each prove <code>CW.K.&lt;code&gt;.atLeast : AtLeast 32 12 15 646</code>, and one proves <code>CW.K.bch31_14_510.atLeast : AtLeast 31 12 14 510</code>. Core Lean 4.35.0 only, no Mathlib, no sorries. Every certificate theorem depends only on [propext, Quot.sound].</p><p>This is a best-found result, not a new record: A(32,12,15) >= 646 ties the entry in Brouwer's table (D. Doering, 646). The 510-word entry matches the lower bound the table credits for A(31,12,14). The genuine novelty is inequivalence to Doering's code: in each of the five 646-word lists every pair of words meets in an odd number of positions (0 even-overlap pairs), while the README of HeywoodGeblomi/a32-12-15-641 reports 59 even-overlap pairs in Doering's 646H. That comparison is not formalized in Lean here. The search for a 647-word code is recorded as closed and negative, and it does not bound A(32,12,15).</p><p>Version 0.2.0 packages the repository with a technical one-pager and a CDPS one-pager, each as a PDF and a 300 DPI PNG, plus Zenodo metadata. The Lean sources and certificates are unchanged from v0.1.0 apart from later CI and documentation commits already on main.</p>",
+  "creators": [
+    {
+      "name": "Geblomi, Heywood"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "constant-weight codes",
+    "coding theory",
+    "A(32,12,15)",
+    "kernel certificate",
+    "axiom audit",
+    "CDPS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/HeywoodGeblomi/cw-lean",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://github.com/HeywoodGeblomi/a32-12-15-641",
+      "relation": "isSupplementTo"
+    }
+  ],
+  "version": "v0.2.0"
+}
